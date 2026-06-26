@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Player Igreja</title>
+<style>
+html, body {
+  margin: 0;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+}
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<video id="player" autoplay muted></video>
+
+<script>
+const videos = [
+  "video1.mp4",
+  "video2.mp4",
+  "video3.mp4"
+];
+
+let index = 0;
+const player = document.getElementById("player");
+
+function playVideo() {
+  player.src = videos[index];
+  player.play();
+}
+
+player.onended = () => {
+  index++;
+  if (index >= videos.length) index = 0;
+  playVideo();
+};
+
+playVideo();
+</script>
+
+</body>
+</html>
