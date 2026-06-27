@@ -1,73 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+
 <style>
-html, body{
+
+html,body{
     margin:0;
-    background:#000;
+    width:100%;
+    height:100%;
     overflow:hidden;
+    background:#000;
 }
 
 #player{
-    width:1920px;
-    height:1080px;
+
+    width:1280px;
+    height:720px;
+
     object-fit:cover;
-    display:block;
+    background:#000;
+
 }
+
 </style>
+
+</head>
+
+<body>
 
 <video
 id="player"
 autoplay
 muted
 playsinline
-preload="auto">
-</video>
+preload="metadata"
+disablePictureInPicture
+controlsList="nodownload noplaybackrate"
+></video>
 
 <script>
 
-const videos = [
+const playlist = [
     "video1.mp4",
     "video2.mp4",
     "video3.mp4"
 ];
 
-let index = 0;
+let atual = 0;
 
 const player = document.getElementById("player");
 
-// pré-carrega o próximo vídeo
-const preload = [];
+function tocar(){
 
-videos.forEach(v=>{
-    const vid = document.createElement("video");
-    vid.src = v;
-    vid.preload="auto";
-    preload.push(vid);
-});
-
-function playVideo(){
-
-    player.src = videos[index];
+    player.src = playlist[atual];
 
     player.play().catch(()=>{
-
-        setTimeout(()=>{
-            player.play();
-        },100);
-
+        setTimeout(()=>player.play(),100);
     });
 
 }
 
 player.addEventListener("ended",()=>{
 
-    index++;
+    atual++;
 
-    if(index>=videos.length)
-        index=0;
+    if(atual >= playlist.length)
+        atual = 0;
 
-    playVideo();
+    tocar();
 
 });
 
-playVideo();
+player.addEventListener("error",()=>{
+
+    atual++;
+
+    if(atual >= playlist.length)
+        atual = 0;
+
+    tocar();
+
+});
+
+tocar();
 
 </script>
+
+</body>
+</html>
