@@ -1,28 +1,73 @@
-<video id="player" autoplay muted playsinline></video>
+<style>
+html, body{
+    margin:0;
+    background:#000;
+    overflow:hidden;
+}
+
+#player{
+    width:1920px;
+    height:1080px;
+    object-fit:cover;
+    display:block;
+}
+</style>
+
+<video
+id="player"
+autoplay
+muted
+playsinline
+preload="auto">
+</video>
 
 <script>
+
 const videos = [
-  "video1.mp4",
-  "video2.mp4",
-  "video3.mp4"
+    "video1.mp4",
+    "video2.mp4",
+    "video3.mp4"
 ];
 
 let index = 0;
+
 const player = document.getElementById("player");
 
-function playVideo() {
-  player.src = videos[index];
-  player.load();
-  player.play().catch(() => {
-    // tenta de novo se o navegador bloquear
-    setTimeout(() => player.play(), 200);
-  });
+// pré-carrega o próximo vídeo
+const preload = [];
+
+videos.forEach(v=>{
+    const vid = document.createElement("video");
+    vid.src = v;
+    vid.preload="auto";
+    preload.push(vid);
+});
+
+function playVideo(){
+
+    player.src = videos[index];
+
+    player.play().catch(()=>{
+
+        setTimeout(()=>{
+            player.play();
+        },100);
+
+    });
+
 }
 
-player.onended = () => {
-  index = (index + 1) % videos.length;
-  playVideo();
-};
+player.addEventListener("ended",()=>{
+
+    index++;
+
+    if(index>=videos.length)
+        index=0;
+
+    playVideo();
+
+});
 
 playVideo();
+
 </script>
